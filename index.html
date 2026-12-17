@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sun's Editorial Vlog — Motion, FX &amp; SFX Catalog (Offline Studio)</title>
+  <style>
+    /* Load Sun's exact local fonts directly from style-kits/fonts/ (read-only) */
+    @font-face { font-family: 'Newsreader'; src: url('assets/fonts/Newsreader.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: 'DMSans'; src: url('assets/fonts/DMSans.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: 'HankenGrotesk'; src: url('assets/fonts/HankenGrotesk.ttf') format('truetype'); font-weight: 300 800; font-display: swap; }
+    @font-face { font-family: 'AnekBangla'; src: url('assets/fonts/AnekBangla.ttf') format('truetype'); font-weight: 300 800; font-display: swap; }
+
+    :root {
+      --bg: #141210;
+      --card: #1d1a17;
+      --card-2: #24201c;
+      --border: #322c26;
+      --fg: #faf7f2;
+      --muted: #a69c91;
+      --accent: #d97757;
+      --accent-fg: #faf7f2;
+      --fx: #7ab3a0;
+      --sfx: #e2b066;
+      --ok: #5db887;
+      --err: #e06c5d;
+    }
+    body.light {
+      --bg: #f6f2eb;
+      --card: #ffffff;
+      --card-2: #faf7f2;
+      --border: #e4ddd3;
+      --fg: #191715;
+      --muted: #5e5852;
+      --accent: #d97757;
+      --accent-fg: #faf7f2;
+      --fx: #2c7a62;
+      --sfx: #a86c1c;
+      --ok: #2e6f4e;
+      --err: #c94f3d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'DMSans', 'AnekBangla', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 120px; }
+
+    /* Header */
+    header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'HankenGrotesk', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+    }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    h1 { font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 600; letter-spacing: -0.015em; }
+    .subtitle { font-size: 13px; color: var(--muted); max-width: 660px; margin-top: 4px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: var(--card); border: 1px solid var(--border); color: var(--fg);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-sm { padding: 4px 10px; font-size: 11px; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      padding: 7px 13px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer; font-family: inherit; transition: 0.15s;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+    .search-box {
+      width: 260px; max-width: 100%; padding: 8px 12px; border-radius: 8px;
+      background: var(--card); border: 1px solid var(--border); color: var(--fg);
+      font-size: 12px; font-family: inherit; outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    /* Grid & Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 12px; transition: border-color 0.15s;
+    }
+    .card.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .id-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .design-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; }
+    .id-mg { color: var(--accent); }
+    .id-fx { color: var(--fx); }
+    .id-sfx { color: var(--sfx); }
+    .tag-pill {
+      font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .tag-pill.star { color: var(--accent); border-color: rgba(217,119,87,0.4); }
+    .card-title { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .card-body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .use-for { font-size: 12px; color: var(--fg); }
+    .use-for strong { color: var(--muted); font-weight: 600; }
+    .specs { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); }
+    .card-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 10px; border-top: 1px solid var(--border); gap: 8px;
+    }
+    .code-key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); }
+    .foot-btns { display: flex; align-items: center; gap: 6px; }
+
+    /* 16:9 Live Preview Stages (exact vlog palette) */
+    .stage-serif { font-family: 'Newsreader', Georgia, serif; }
+    .stage-sans { font-family: 'DMSans', 'AnekBangla', sans-serif; }
+    .stage-caps { font-family: 'HankenGrotesk', 'DMSans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+    .stage-16x9 {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+      border-radius: 10px; background: #191715; user-select: none;
+    }
+    .bg-rooftop {
+      background: radial-gradient(circle at 75% 22%, rgba(255, 226, 178, 0.72), transparent 52%),
+                  linear-gradient(160deg, #546673 0%, #867c72 48%, #3c342d 100%);
+    }
+    .bg-walk {
+      background: radial-gradient(circle at 25% 25%, rgba(226, 236, 200, 0.45), transparent 55%),
+                  linear-gradient(135deg, #3c4d3e 0%, #5b634e 52%, #2b2c25 100%);
+    }
+    .bg-coffee {
+      background: radial-gradient(circle at 65% 30%, rgba(217, 165, 118, 0.42), transparent 52%),
+                  linear-gradient(150deg, #4b392e 0%, #2d231d 60%, #1c1613 100%);
+    }
+    .bg-desk {
+      background: radial-gradient(circle at 72% 38%, rgba(255, 211, 150, 0.46), transparent 46%),
+                  linear-gradient(145deg, #2b2622 0%, #1f1c19 55%, #151311 100%);
+    }
+    .bg-monsoon {
+      background: radial-gradient(circle at 30% 20%, rgba(154, 182, 200, 0.35), transparent 55%),
+                  linear-gradient(165deg, #25333d 0%, #1c252b 58%, #13181b 100%);
+    }
+    .bg-nightroom {
+      background: radial-gradient(circle at 30% 25%, rgba(232, 198, 155, 0.36), transparent 55%),
+                  linear-gradient(145deg, #6f5a46 0%, #493b2e 55%, #2b231d 100%);
+    }
+
+    /* Keyframes */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      14% { opacity: 1; transform: translateY(0) scale(1); }
+      84% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-4px) scale(0.99); }
+    }
+    @keyframes fadeCenter {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.97); }
+      14% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      84% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -4px) scale(0.99); }
+    }
+    @keyframes slideLeftIn {
+      0% { opacity: 0; transform: translateX(-18px); }
+      16% { opacity: 1; transform: translateX(0); }
+      84% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(-8px); }
+    }
+    @keyframes ruleExpand { 0%, 10% { transform: scaleX(0); } 28%, 100% { transform: scaleX(1); } }
+    @keyframes strikeExpand { 0%, 18% { transform: scaleX(0); } 36%, 100% { transform: scaleX(1); } }
+    @keyframes rainFall { 0% { transform: translateY(-40px); opacity: 0.7; } 100% { transform: translateY(220px); opacity: 0.25; } }
+    @keyframes bwBeat {
+      0%, 10% { filter: saturate(1.05) brightness(1); }
+      16%, 78% { filter: saturate(0.06) brightness(0.84) contrast(1.08); }
+      88%, 100% { filter: saturate(1.05) brightness(1); }
+    }
+    @keyframes checkDraw { 0%, 22% { stroke-dashoffset: 22; } 44%, 100% { stroke-dashoffset: 0; } }
+    @keyframes rowIn { 0% { opacity: 0; transform: translateX(-8px); } 18%, 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes dotPulse { 0%, 100% { transform: scale(0.78); opacity: 0.55; } 50% { transform: scale(1.22); opacity: 1; } }
+    @keyframes ballFlight {
+      0%, 16% { opacity: 0; transform: translate(-18px, 108px) rotate(0deg); }
+      22% { opacity: 1; }
+      54% { opacity: 1; transform: translate(160px, 68px) rotate(390deg); }
+      84% { opacity: 1; transform: translate(342px, 84px) rotate(760deg); }
+      92%, 100% { opacity: 0; transform: translate(360px, 88px) rotate(820deg); }
+    }
+    @keyframes arcFade { 0%, 16% { opacity: 0; } 26%, 78% { opacity: 0.72; } 92%, 100% { opacity: 0; } }
+    @keyframes outroBg { 0% { opacity: 0; } 18%, 100% { opacity: 1; } }
+    @keyframes outroText1 { 0%, 20% { opacity: 0; transform: translateY(8px); } 38%, 80% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; } }
+    @keyframes outroText2 { 0%, 30% { opacity: 0; transform: translateY(6px); } 48%, 80% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; } }
+    @keyframes punchCut { 0%, 44% { transform: scale(1); } 45%, 100% { transform: scale(1.16); } }
+    @keyframes xfadeScene { 0%, 36% { opacity: 1; } 52%, 100% { opacity: 0; } }
+    @keyframes qsinSweep { 0% { left: 0%; } 100% { left: 100%; } }
+
+    .anim-play .an-fadeup { animation: fadeSlideUp 3.6s ease both; }
+    .anim-play .an-fadecenter { animation: fadeCenter 3.6s ease both; }
+    .anim-play .an-slideleft { animation: slideLeftIn 3.8s ease both; }
+    .anim-play .an-rule { animation: ruleExpand 3.6s ease both; transform-origin: left center; }
+    .anim-play .an-rule-center { animation: ruleExpand 3.6s ease both; transform-origin: center center; }
+    .anim-play .an-strike { animation: strikeExpand 3.6s ease both; transform-origin: left center; }
+    .anim-play .an-bw { animation: bwBeat 3.8s ease both; }
+    .anim-play .an-rain { animation: rainFall 1.3s linear infinite; }
+    .anim-play .an-chk1 { animation: checkDraw 3.8s ease both; }
+    .anim-play .an-chk2 { animation: checkDraw 3.8s 0.45s ease both; }
+    .anim-play .an-row1 { animation: rowIn 3.8s 0.12s ease both; }
+    .anim-play .an-row2 { animation: rowIn 3.8s 0.55s ease both; }
+    .anim-play .an-row3 { animation: rowIn 3.8s 0.95s ease both; }
+    .anim-play .an-pulse { animation: dotPulse 0.9s ease-in-out infinite; }
+    .anim-play .an-ball { animation: ballFlight 4.0s ease-in-out both; }
+    .anim-play .an-arc { animation: arcFade 4.0s ease both; }
+    .anim-play .an-outro-bg { animation: outroBg 4.4s ease both; }
+    .anim-play .an-outro-1 { animation: outroText1 4.4s ease both; }
+    .anim-play .an-outro-2 { animation: outroText2 4.4s ease both; }
+    .anim-play .an-punch { animation: punchCut 3.2s linear both; transform-origin: 50% 40%; }
+    .anim-play .an-xfade { animation: xfadeScene 3.4s ease both; }
+    .anim-play .an-qsin-cursor { animation: qsinSweep 5.1s linear both; }
+
+    .stage-rain-line {
+      position: absolute; width: 1.5px; height: 28px;
+      background: linear-gradient(to bottom, rgba(250,247,242,0), rgba(250,247,242,0.55), rgba(250,247,242,0));
+    }
+    .hidden { display: none !important; }
+
+    /* Learned panel */
+    .learned-banner {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 14px;
+    }
+    .learned-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+    .learned-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .learned-card h3 { font-size: 14px; font-weight: 700; margin: 6px 0 4px; }
+    .learned-card p { font-size: 12px; color: var(--muted); }
+
+    /* Sticky Shot Brief Drawer */
+    .brief-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--card); border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.35);
+    }
+    .brief-inner { max-width: 1280px; margin: 0 auto; padding: 10px 20px; }
+    .brief-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brief-title { font-family: 'HankenGrotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .brief-expanded { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); max-height: 240px; overflow-y: auto; }
+    .picked-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .picked-chip {
+      display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .picked-chip input {
+      flex: 1; min-width: 0; background: transparent; border: none; color: var(--fg);
+      font-size: 12px; font-family: inherit; outline: none;
+    }
+    .brief-textarea {
+      width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--card-2);
+      border: 1px solid var(--border); color: var(--fg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Editorial Vlog Design System · Vlog-4 Distilled</div>
+        <h1>Motion Graphics, Video FX &amp; SFX Studio Catalog</h1>
+        <p class="subtitle">
+          Every overlay, camera/audio effect, and synthesized sound from <strong>vlog-4</strong> — 100% offline with real Newsreader, DM Sans &amp; Anek Bangla fonts. Pick Design IDs to copy a shot brief for your next vlog.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="btnTheme" class="btn">☀ Light Mode</button>
+        <button id="btnReplayAll" class="btn">↻ Replay Visible</button>
+        <button id="btnToggleMute" class="btn">🔊 Auto-SFX: ON</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div id="tabBar" class="tabs">
+        <button data-tab="all" class="tab-btn active">All (23)</button>
+        <button data-tab="mg" class="tab-btn">Motion Graphics (13)</button>
+        <button data-tab="fx" class="tab-btn">Video &amp; Audio FX (5)</button>
+        <button data-tab="sfx" class="tab-btn">Synthesized SFX (5)</button>
+        <button data-tab="defaults" class="tab-btn">★ Sun's Defaults</button>
+        <button data-tab="learned" class="tab-btn">Learned Rules (6)</button>
+      </div>
+      <input id="searchInput" class="search-box" type="text" placeholder="Filter by ID (MG-07), name, purpose..." />
+    </div>
+
+    <section id="cardsGrid" class="grid"></section>
+
+    <section id="learnedSection" class="hidden">
+      <div class="learned-banner">
+        <div class="eyebrow" style="margin-bottom:4px;">Persisted In Workspace Skills &amp; Rules</div>
+        <h2 style="font-size:17px;font-weight:700;">Preferences Automatically Applied on Every Future Vlog v1</h2>
+        <p class="subtitle" style="max-width:none;">
+          Saved inside <code>.agents/skills/editorial-vlog-edit/SKILL.md</code> and <code>GEMINI.md</code> so future vlogs hit your exact taste on the first pass.
+        </p>
+      </div>
+      <div id="learnedCards" class="learned-grid"></div>
+    </section>
+  </div>
+
+  <div class="brief-bar">
+    <div class="brief-inner">
+      <div class="brief-top">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="brief-title">Shot Brief Builder</span>
+          <span id="pickCount" class="tag-pill">0 picked</span>
+          <span style="font-size:12px;color:var(--muted);">Pick Design IDs above to assemble a paste-ready brief</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="btnExpandBrief" class="btn btn-sm">Expand</button>
+          <button id="btnClearPicks" class="btn btn-sm">Clear</button>
+          <button id="btnCopyBrief" class="btn btn-sm btn-primary">Copy Prompt</button>
+        </div>
+      </div>
+      <div id="briefExpanded" class="brief-expanded hidden">
+        <div id="pickedList" class="picked-list"></div>
+        <textarea id="briefOutput" class="brief-textarea" rows="3" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const SR = 48000;
+  let audioCtx = null;
+  let autoSfxEnabled = true;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC({ sampleRate: SR });
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function onePoleLPF(samples, cutoffHz) {
+    const rc = 1.0 / (2.0 * Math.PI * cutoffHz);
+    const dt = 1.0 / SR;
+    const alpha = dt / (rc + dt);
+    const out = new Float32Array(samples.length);
+    let y = 0;
+    for (let i = 0; i < samples.length; i++) { y += alpha * (samples[i] - y); out[i] = y; }
+    return out;
+  }
+
+  function normalizePeak(samples, target = 0.88) {
+    let peak = 0;
+    for (let i = 0; i < samples.length; i++) { const a = Math.abs(samples[i]); if (a > peak) peak = a; }
+    const scale = peak > target ? target / peak : 1.0;
+    const out = new Float32Array(samples.length);
+    for (let i = 0; i < samples.length; i++) out[i] = samples[i] * scale;
+    return out;
+  }
+
+  function seededRng(seed) {
+    let s = seed >>> 0;
+    return () => { s = (1664525 * s + 1013904223) >>> 0; return (s / 4294967296) * 2.0 - 1.0; };
+  }
+
+  const sfxCache = {};
+  function synthSamples(id) {
+    if (sfxCache[id]) return sfxCache[id];
+    let out;
+    if (id === 'SFX-01') {
+      const dur = 0.12, n = Math.floor(SR * dur), raw = new Float32Array(n);
+      let phase = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, freq = 210 + 350 * Math.exp(-t / 0.018);
+        phase += 2 * Math.PI * freq / SR;
+        const env = Math.exp(-t / 0.022) * (1 - Math.exp(-t / 0.002));
+        raw[i] = (Math.sin(phase) + 0.35 * Math.sin(phase * 1.48)) * env * 0.8;
+      }
+      out = normalizePeak(onePoleLPF(onePoleLPF(raw, 1100), 1100));
+    } else if (id === 'SFX-02') {
+      const dur = 0.26, n = Math.floor(SR * dur), raw = new Float32Array(n), rng = seededRng(42);
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, env = Math.pow(Math.sin(Math.PI * Math.min(1, t / dur)), 1.6);
+        const tone = 0.25 * Math.sin(2 * Math.PI * (340 + 180 * (t / dur)) * t);
+        raw[i] = (rng() * 0.65 + tone) * env;
+      }
+      const lpf = onePoleLPF(onePoleLPF(raw, 1150), 1150), slow = onePoleLPF(lpf, 160), diff = new Float32Array(n);
+      for (let i = 0; i < n; i++) diff[i] = (lpf[i] - slow[i]) * 0.9;
+      out = normalizePeak(diff);
+    } else if (id === 'SFX-03') {
+      const dur = 0.78, n = Math.floor(SR * dur), raw = new Float32Array(n), rng = seededRng(7);
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, x = t / dur;
+        const env = Math.pow(Math.sin(Math.PI * x), 1.8) * Math.exp(-Math.max(0, x - 0.55) * 2.2);
+        const pad = 0.55 * Math.sin(2 * Math.PI * 196 * t) + 0.35 * Math.sin(2 * Math.PI * 293.66 * t) + 0.18 * Math.sin(2 * Math.PI * 392 * t) + 0.22 * rng();
+        raw[i] = pad * env;
+      }
+      out = normalizePeak(onePoleLPF(onePoleLPF(raw, 850), 850));
+    } else if (id === 'SFX-04') {
+      const dur = 0.28, n = Math.floor(SR * dur), raw = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, env = Math.exp(-t / 0.065) * (1 - Math.exp(-t / 0.003));
+        const sig = 0.65 * Math.sin(2 * Math.PI * 523.25 * t) + 0.35 * Math.sin(2 * Math.PI * 392.0 * t) + 0.15 * Math.sin(2 * Math.PI * 1046.5 * t) * Math.exp(-t / 0.025);
+        raw[i] = sig * env;
+      }
+      out = normalizePeak(onePoleLPF(raw, 1300));
+    } else if (id === 'SFX-05') {
+      const dur = 1.65, n = Math.floor(SR * dur), raw = new Float32Array(n);
+      const notes = [[0.00, 0.38, 329.63], [0.36, 0.38, 311.13], [0.72, 0.40, 293.66], [1.08, 0.57, 261.63]];
+      for (let i = 0; i < n; i++) {
+        const t = i / SR;
+        let sig = 0;
+        const padEnv = (1 - Math.exp(-t / 0.08)) * Math.exp(-Math.max(0, t - 0.9) / 0.38);
+        sig += 0.28 * padEnv * (Math.sin(2 * Math.PI * 110 * t) + 0.65 * Math.sin(2 * Math.PI * 130.81 * t) + 0.45 * Math.sin(2 * Math.PI * 164.81 * t));
+        for (const [st, nd, freq] of notes) {
+          if (t >= st && t < st + nd) {
+            const lt = t - st, env = (1 - Math.exp(-lt / 0.015)) * Math.exp(-lt / (nd * 0.65));
+            const f = freq * (freq < 270 ? (1 - 0.028 * (lt / nd)) : 1.0);
+            sig += 0.55 * env * (0.75 * Math.sin(2 * Math.PI * f * lt) + 0.25 * Math.sin(2 * Math.PI * f * 2 * lt) * Math.exp(-lt / 0.09));
+          }
+        }
+        raw[i] = sig;
+      }
+      out = normalizePeak(onePoleLPF(onePoleLPF(raw, 1050), 1050));
+    } else if (id === 'FX-05-DEMO') {
+      const dur = 3.6, n = Math.floor(SR * dur), raw = new Float32Array(n);
+      const freqs = [174.61, 220.0, 261.63, 329.63, 392.0];
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, qsin = Math.pow(Math.cos((t / dur) * Math.PI * 0.5), 2), attack = 1 - Math.exp(-t / 0.08);
+        let chord = 0;
+        for (let k = 0; k < freqs.length; k++) chord += Math.sin(2 * Math.PI * freqs[k] * t) / (k * 0.3 + 1);
+        raw[i] = chord * 0.22 * attack * qsin;
+      }
+      out = normalizePeak(onePoleLPF(raw, 950), 0.65);
+    }
+    sfxCache[id] = out;
+    return out;
+  }
+
+  function playSynth(id, volume = 0.7) {
+    try {
+      const ctx = ensureAudio(), samples = synthSamples(id);
+      if (!samples) return 0;
+      const buf = ctx.createBuffer(1, samples.length, SR);
+      buf.getChannelData(0).set(samples);
+      const src = ctx.createBufferSource(), gain = ctx.createGain();
+      gain.gain.value = volume;
+      src.buffer = buf; src.connect(gain); gain.connect(ctx.destination); src.start();
+      return samples.length / SR;
+    } catch { return 0; }
+  }
+
+  function drawWaveform(canvas, id, progress = -1) {
+    if (!canvas) return;
+    const samples = synthSamples(id);
+    if (!samples) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 320, h = canvas.clientHeight || 86;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#191715'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(250,247,242,0.12)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+
+    const bars = 68, step = Math.floor(samples.length / bars), barW = (w - 28) / bars;
+    for (let i = 0; i < bars; i++) {
+      let peak = 0;
+      const start = i * step;
+      for (let j = 0; j < step; j += 4) { const v = Math.abs(samples[start + j] || 0); if (v > peak) peak = v; }
+      const bh = Math.max(3, peak * (h * 0.78)), x = 14 + i * barW;
+      ctx.fillStyle = (progress >= 0 && (i / bars) <= progress) ? '#D97757' : 'rgba(250,247,242,0.45)';
+      ctx.beginPath(); ctx.roundRect(x, (h - bh) / 2, Math.max(2, barW - 2.2), bh, 2); ctx.fill();
+    }
+    if (progress >= 0 && progress <= 1) {
+      const px = 14 + progress * (w - 28);
+      ctx.strokeStyle = '#FAF7F2'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(px, 8); ctx.lineTo(px, h - 8); ctx.stroke();
+    }
+  }
+
+  function sfxStageHtml(id, badge, filename) {
+    return `
+      <div class="stage-16x9" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px;background:#191715;">
+        <div style="display:flex;justify-content:space-between;font-size:10px;">
+          <span class="stage-caps" style="font-weight:700;color:#D97757;">${badge}</span>
+          <a href="assets/sfx/${filename}" download style="font-family:monospace;color:rgba(250,247,242,0.75);text-decoration:underline;">${filename} ⬇</a>
+        </div>
+        <canvas data-wave="${id}" style="width:100%;height:86px;border-radius:6px;"></canvas>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:10px;color:rgba(250,247,242,0.65);">Live Web Audio synthesis</span>
+          <button data-playsfx="${id}" style="padding:4px 10px;border:none;border-radius:6px;font-size:11px;font-weight:700;background:#D97757;color:#FAF7F2;cursor:pointer;">▶ Play Sound</button>
+        </div>
+      </div>`;
+  }
+
+  const ITEMS = [
+    {
+      id: 'MG-01', cat: 'mg', name: 'Opening Title Slate', codeKey: 'opening_title', pairedSfx: 'SFX-03', isDefault: true,
+      useFor: 'Cold-open payoff / main vlog title reveal over a softly blurred frame.',
+      specs: 'Centered #FAF7F2 cream card · Newsreader 62px · animated terracotta rule',
+      renderStage: () => `
+        <div class="stage-16x9 bg-rooftop" style="display:flex;align-items:center;justify-content:center;">
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3);backdrop-filter:blur(4px);"></div>
+          <div class="an-fadeup" style="position:relative;z-index:2;text-align:center;border-radius:10px;padding:16px 24px;background:rgba(250,247,242,0.97);border:1px solid #E4DDD3;max-width:84%;box-shadow:0 16px 36px rgba(0,0,0,0.35);">
+            <div class="stage-caps" style="font-size:9px;font-weight:700;color:#D97757;">VLOG 04 · KOLKATA</div>
+            <div class="stage-serif" style="font-size:20px;font-weight:500;color:#191715;margin-top:4px;line-height:1.15;">Sunlight Over Coffee</div>
+            <div class="an-rule-center" style="margin:8px auto;height:2px;width:42px;background:#D97757;"></div>
+            <div class="stage-sans" style="font-size:10px;color:#5E5852;">A rooftop reset, a monsoon ride &amp; World Cup night</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-02', cat: 'mg', name: 'Lower-Third Chapter Card', codeKey: 'chapter_lt', pairedSfx: 'SFX-02', isDefault: true, badgeText: "Sun's Default",
+      useFor: 'Every chapter transition — glides cleanly over LIVE footage right after a soft fade (never freezes or blurs the video).',
+      specs: 'Bottom-left dark frosted glass · 5px terracotta edge · Newsreader 44px',
+      renderStage: () => `
+        <div class="stage-16x9 bg-walk">
+          <div style="position:absolute;top:10px;right:10px;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:rgba(25,23,21,0.55);color:#FAF7F2;">Live Footage</div>
+          <div class="an-slideleft" style="position:absolute;left:14px;bottom:14px;border-radius:0 10px 10px 0;padding:10px 16px;background:rgba(25,23,21,0.82);border:1px solid rgba(250,247,242,0.14);border-left:4px solid #D97757;max-width:78%;box-shadow:0 14px 32px rgba(0,0,0,0.35);">
+            <div class="stage-caps" style="font-size:8px;font-weight:700;color:#D97757;">CHAPTER 02</div>
+            <div class="stage-serif" style="font-size:17px;font-weight:500;color:#FAF7F2;margin-top:2px;line-height:1.15;">The Power Walk</div>
+            <div class="an-rule" style="margin:6px 0;height:2px;width:36px;background:#D97757;"></div>
+            <div class="stage-sans" style="font-size:10px;color:rgba(250,247,242,0.82);">15,000 steps &amp; two home-gym upgrades</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-03', cat: 'mg', name: 'Story Caption Pill', codeKey: 'caption', pairedSfx: 'SFX-01', isDefault: true,
+      useFor: 'Bengali/English punchlines, key takeaways, and deadpan self-roast asides (e.g., "pretending to work :)").',
+      specs: 'Bottom-center charcoal glass · rgba(25,23,21,0.84) · DM Sans + Anek Bangla',
+      renderStage: () => `
+        <div class="stage-16x9 bg-desk">
+          <div class="an-fadecenter" style="position:absolute;left:50%;bottom:14px;padding:8px 18px;border-radius:10px;background:rgba(25,23,21,0.86);border:1px solid rgba(250,247,242,0.14);color:#FAF7F2;white-space:nowrap;box-shadow:0 12px 26px rgba(0,0,0,0.35);">
+            <div class="stage-sans" style="font-size:12px;font-weight:500;">pretending to work :)</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-04', cat: 'mg', name: 'Warm Paper Callout Punch', codeKey: 'callout', pairedSfx: 'SFX-04', isDefault: false,
+      useFor: 'High-impact hook line or turning-point statement that deserves stronger visual contrast than a regular caption.',
+      specs: 'Bottom-center #FAF7F2 cream pill · 5px terracotta left bar · bold 32px',
+      renderStage: () => `
+        <div class="stage-16x9 bg-rooftop">
+          <div class="an-fadecenter" style="position:absolute;left:50%;bottom:16px;padding:8px 18px;border-radius:9px;background:rgba(250,247,242,0.96);border-left:4px solid #D97757;color:#191715;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,0.3);">
+            <div class="stage-sans" style="font-size:12px;font-weight:700;">15 min of morning sun resets everything.</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-05', cat: 'mg', name: 'Fact Check · Coral Strikethrough', codeKey: 'fact_check', pairedSfx: 'SFX-02', isDefault: true,
+      useFor: 'Comedic reality checks and self-deprecating contradictions where what you claimed gets crossed out on screen.',
+      specs: 'Top-right cream card · animated #C94F3D strikethrough bar · Newsreader punchline',
+      renderStage: () => `
+        <div class="stage-16x9 bg-coffee">
+          <div class="an-fadeup" style="position:absolute;top:12px;right:12px;border-radius:10px;padding:10px 14px;background:rgba(250,247,242,0.96);border:1px solid #E4DDD3;max-width:76%;box-shadow:0 14px 32px rgba(0,0,0,0.3);">
+            <div class="stage-caps" style="font-size:8px;font-weight:700;color:#D97757;">FACT CHECK</div>
+            <div class="stage-sans" style="position:relative;display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:#5E5852;">
+              <span>“Just one quick cup of coffee”</span>
+              <span class="an-strike" style="position:absolute;left:-2px;right:-2px;top:56%;height:2px;background:#C94F3D;border-radius:2px;"></span>
+            </div>
+            <div class="stage-serif" style="font-size:12px;font-weight:500;color:#191715;margin-top:4px;">→ Cancelled. Pure water only.</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-06', cat: 'mg', name: 'Sad Internal Monologue + Rain', codeKey: 'sad_cancel', pairedSfx: 'SFX-05', isDefault: false,
+      useFor: 'Funny disappointments, cancelled plans, or mini heartbreaks — pair with FX-01 (B&W beat) + SFX-05 (sad Rhodes chord).',
+      specs: 'Dark radial vignette + falling rain streaks + top-right dark monologue card',
+      renderStage: () => `
+        <div class="stage-16x9 bg-coffee an-bw">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(15,13,12,0) 35%, rgba(12,11,10,0.72) 100%);"></div>
+          <div style="position:absolute;inset:0;overflow:hidden;opacity:0.85;">
+            <div class="stage-rain-line an-rain" style="left:12%;top:-10px;animation-delay:0s;"></div>
+            <div class="stage-rain-line an-rain" style="left:28%;top:-30px;animation-delay:0.3s;"></div>
+            <div class="stage-rain-line an-rain" style="left:45%;top:-15px;animation-delay:0.6s;"></div>
+            <div class="stage-rain-line an-rain" style="left:64%;top:-25px;animation-delay:0.15s;"></div>
+            <div class="stage-rain-line an-rain" style="left:82%;top:-20px;animation-delay:0.45s;"></div>
+          </div>
+          <div class="an-fadeup" style="position:absolute;top:12px;right:12px;border-radius:9px;padding:9px 14px;background:rgba(25,23,21,0.88);border:1px solid rgba(250,247,242,0.2);border-left:3px solid #D97757;">
+            <div class="stage-caps" style="font-size:8px;font-weight:700;color:#D97757;">INTERNAL MONOLOGUE</div>
+            <div class="stage-serif" style="font-size:15px;font-weight:500;color:#FAF7F2;margin-top:2px;">RIP Morning Coffee</div>
+            <div class="stage-sans" style="font-size:10px;font-style:italic;color:rgba(250,247,242,0.72);">gone too soon...</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-07', cat: 'mg', name: 'Animated Checkmark Checklist', codeKey: 'todo_card', pairedSfx: 'SFX-04', isDefault: true,
+      useFor: 'Recapping completed errands, daily tasks, or goals — SVG checkmarks draw in live + pulsing IN PROGRESS dot.',
+      specs: 'Top-right cream card · SVG stroke-dashoffset checkmarks · DONE & IN PROGRESS pills',
+      renderStage: () => `
+        <div class="stage-16x9 bg-monsoon">
+          <div class="an-fadeup" style="position:absolute;top:12px;right:12px;border-radius:11px;padding:10px 13px;width:210px;background:rgba(250,247,242,0.96);border:1px solid #E4DDD3;color:#191715;box-shadow:0 14px 32px rgba(0,0,0,0.35);">
+            <div class="stage-caps" style="font-size:8px;font-weight:700;color:#D97757;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #E4DDD3;">EVENING CHECKLIST</div>
+            <div class="an-row1" style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span style="width:16px;height:16px;border-radius:4px;border:1.5px solid #D97757;background:rgba(217,119,87,0.08);display:flex;align-items:center;justify-content:center;">
+                  <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path class="an-chk1" d="M2.5 8.5L6.3 12.2L13.5 4.2" stroke="#D97757" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22" stroke-dashoffset="22"/></svg>
+                </span>
+                <span class="stage-sans" style="font-size:11px;font-weight:600;">Bike battery</span>
+              </div>
+              <span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;color:#2E6F4E;background:rgba(46,111,78,0.12);">DONE</span>
+            </div>
+            <div class="an-row2" style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span style="width:16px;height:16px;border-radius:4px;border:1.5px solid #D97757;background:rgba(217,119,87,0.08);display:flex;align-items:center;justify-content:center;">
+                  <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path class="an-chk2" d="M2.5 8.5L6.3 12.2L13.5 4.2" stroke="#D97757" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22" stroke-dashoffset="22"/></svg>
+                </span>
+                <span class="stage-sans" style="font-size:11px;font-weight:600;">Tuition</span>
+              </div>
+              <span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;color:#2E6F4E;background:rgba(46,111,78,0.12);">DONE</span>
+            </div>
+            <div class="an-row3" style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span style="width:16px;height:16px;border-radius:4px;border:1.5px solid #C88A2B;background:rgba(200,138,43,0.14);display:flex;align-items:center;justify-content:center;">
+                  <span class="an-pulse" style="width:7px;height:7px;border-radius:50%;background:#C88A2B;"></span>
+                </span>
+                <span class="stage-sans" style="font-size:11px;font-weight:600;">Food</span>
+              </div>
+              <span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;color:#9C6314;background:rgba(200,138,43,0.18);">IN PROGRESS</span>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-08', cat: 'mg', name: 'Numbered Gear / Item List', codeKey: 'gear_list', pairedSfx: 'SFX-01', isDefault: true,
+      useFor: 'Listing items bought, packed, or recommended — each numbered row slides in on the exact word you mention it.',
+      specs: 'Top-right cream card · serif terracotta 01/02 numerals · sequential row reveal',
+      renderStage: () => `
+        <div class="stage-16x9 bg-walk">
+          <div class="an-fadeup" style="position:absolute;top:12px;right:12px;border-radius:11px;padding:10px 14px;width:210px;background:rgba(250,247,242,0.96);border:1px solid #E4DDD3;color:#191715;box-shadow:0 14px 32px rgba(0,0,0,0.3);">
+            <div class="stage-caps" style="font-size:8px;font-weight:700;color:#D97757;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #E4DDD3;">HOME GYM GEAR</div>
+            <div class="an-row1" style="display:flex;align-items:flex-start;gap:10px;padding:4px 0;">
+              <div class="stage-serif" style="font-size:16px;font-weight:600;line-height:1;color:#D97757;">01</div>
+              <div>
+                <div class="stage-sans" style="font-size:11px;font-weight:700;">Resistance Band</div>
+                <div class="stage-sans" style="font-size:9px;color:#5E5852;">Pull &amp; mobility workouts</div>
+              </div>
+            </div>
+            <div class="an-row2" style="display:flex;align-items:flex-start;gap:10px;padding:4px 0;">
+              <div class="stage-serif" style="font-size:16px;font-weight:600;line-height:1;color:#D97757;">02</div>
+              <div>
+                <div class="stage-sans" style="font-size:11px;font-weight:700;">Push-Up Stand</div>
+                <div class="stage-sans" style="font-size:9px;color:#5E5852;">Cleaner wrist angle</div>
+              </div>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-09', cat: 'mg', name: 'Matchup Flags + Behind-Head Motion', codeKey: 'fifa_match', pairedSfx: 'SFX-02', isDefault: false,
+      useFor: 'Sports matches, versus topics, or playful moments — SVG country flags + a spinning prop arcing BEHIND your head via a soft SVG mask.',
+      specs: 'Top-left dark matchup badge + inline SVG flags + feathered head-occlusion <mask>',
+      renderStage: () => `
+        <div class="stage-16x9 bg-nightroom">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 360 202">
+            <path class="an-arc" d="M -10 112 Q 180 56 372 86" fill="none" stroke="rgba(250,247,242,0.55)" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <g class="an-ball">
+              <circle cx="0" cy="0" r="11" fill="#FAF7F2" stroke="#191715" stroke-width="1.4"/>
+              <polygon points="0,-4.2 4,-1.3 2.4,3.4 -2.4,3.4 -4,-1.3" fill="#191715"/>
+              <polygon points="0,-11 2.8,-8 -2.8,-8" fill="#191715"/>
+              <polygon points="10.5,-3.4 7.5,-3.4 8.5,0.8" fill="#191715"/>
+              <polygon points="-10.5,-3.4 -7.5,-3.4 -8.5,0.8" fill="#191715"/>
+            </g>
+          </svg>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 360 202">
+            <ellipse cx="195" cy="96" rx="34" ry="44" fill="#2e2620" stroke="rgba(250,247,242,0.14)" stroke-width="1"/>
+            <path d="M 135 202 Q 195 142 260 202 Z" fill="#1d5b49"/>
+            <text x="195" y="100" text-anchor="middle" fill="rgba(250,247,242,0.45)" font-size="9" font-family="sans-serif">SUBJECT</text>
+          </svg>
+          <div class="an-fadeup" style="position:absolute;top:10px;left:10px;border-radius:0 9px 9px 0;padding:7px 11px;background:rgba(25,23,21,0.86);border:1px solid rgba(250,247,242,0.16);border-left:3px solid #D97757;">
+            <div class="stage-caps" style="font-size:7px;font-weight:700;color:#D97757;margin-bottom:4px;">FIFA WORLD CUP · MATCH NIGHT</div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <svg width="20" height="13" viewBox="0 0 48 32" style="border-radius:2px;"><rect width="48" height="32" fill="#009C3B"/><polygon points="24,4 43,16 24,28 5,16" fill="#FFDF00"/><circle cx="24" cy="16" r="7" fill="#002776"/><path d="M17.5 14.5 Q24 12.2 30.8 17.0" stroke="#FFF" stroke-width="1.5" fill="none"/></svg>
+              <span class="stage-serif" style="font-size:13px;font-weight:600;color:#FAF7F2;">BRA</span>
+              <span style="font-size:8px;font-weight:800;padding:2px 6px;border-radius:999px;background:#D97757;color:#FAF7F2;">VS</span>
+              <span class="stage-serif" style="font-size:13px;font-weight:600;color:#FAF7F2;">JPN</span>
+              <svg width="20" height="13" viewBox="0 0 48 32" style="border-radius:2px;"><rect width="48" height="32" fill="#FFF"/><circle cx="24" cy="16" r="8.2" fill="#BC002D"/></svg>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-10', cat: 'mg', name: 'Focus / Study Editorial Note', codeKey: 'study_note', pairedSfx: 'SFX-01', isDefault: true,
+      useFor: 'Quiet desk, coding, or study B-roll montages so visual sequences feel intentional rather than blank.',
+      specs: 'Top-right cream card · 4px terracotta left border · Newsreader 27px title',
+      renderStage: () => `
+        <div class="stage-16x9 bg-desk">
+          <div class="an-fadeup" style="position:absolute;top:12px;right:12px;border-radius:9px;padding:10px 14px;background:rgba(250,247,242,0.95);border:1px solid #E4DDD3;border-left:3.5px solid #D97757;max-width:74%;">
+            <div class="stage-caps" style="font-size:8px;font-weight:700;color:#D97757;">DESK SESSION · 11:30 AM</div>
+            <div class="stage-serif" style="font-size:15px;font-weight:600;color:#191715;margin-top:2px;">Deep Focus Sprint</div>
+            <div class="stage-sans" style="font-size:10px;color:#5E5852;margin-top:2px;">Phone away · 90 min uninterrupted block</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-11', cat: 'mg', name: 'Location / Time Stamp', codeKey: 'loc_stamp', pairedSfx: 'SFX-01', isDefault: true,
+      useFor: 'Marking a new time of day or location change at the top-left without distracting from talking-head framing.',
+      specs: 'Top-left dark frosted tag · 4px terracotta edge · HankenGrotesk + Newsreader',
+      renderStage: () => `
+        <div class="stage-16x9 bg-rooftop">
+          <div class="an-fadeup" style="position:absolute;top:12px;left:12px;border-radius:0 9px 9px 0;padding:7px 13px;background:rgba(25,23,21,0.74);border:1px solid rgba(250,247,242,0.14);border-left:3px solid #D97757;">
+            <div class="stage-caps" style="font-size:8px;font-weight:700;color:#D97757;">7:15 AM · MORNING</div>
+            <div class="stage-serif" style="font-size:14px;font-weight:500;color:#FAF7F2;">Rooftop, Kolkata</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-12', cat: 'mg', name: 'Minimal Fade-to-Black Outro', codeKey: 'outro_fade_black', pairedSfx: 'FX-05-DEMO', isDefault: true, badgeText: "Sun's Default",
+      useFor: 'Video ending — pure #000000 fade with ZERO card/box, ONLY "Thank you so much for watching." + "See you in the next vlog."',
+      specs: 'Pure black fade · Newsreader 56px + DM Sans 26px · pairs with FX-05 5.1s qsin fade',
+      renderStage: () => `
+        <div class="stage-16x9 bg-nightroom" style="display:flex;align-items:center;justify-content:center;">
+          <div class="an-outro-bg" style="position:absolute;inset:0;background:#000;"></div>
+          <div style="position:relative;z-index:2;text-align:center;padding:0 20px;">
+            <div class="an-outro-1 stage-serif" style="font-size:18px;font-weight:500;color:#FAF7F2;">Thank you so much for watching.</div>
+            <div class="an-outro-2 stage-sans" style="font-size:11px;margin-top:6px;color:rgba(250,247,242,0.8);">See you in the next vlog.</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'MG-13', cat: 'mg', name: 'Ritual / Step Marker Pill', codeKey: 'step', pairedSfx: 'SFX-01', isDefault: false,
+      useFor: 'Sequential routine steps (01, 02, 03...) shown one at a time in the top-left corner across a montage.',
+      specs: 'Top-left cream pill · Newsreader 38px numeral + HankenGrotesk uppercase label',
+      renderStage: () => `
+        <div class="stage-16x9 bg-rooftop">
+          <div class="an-fadeup" style="position:absolute;top:12px;left:12px;border-radius:9px;padding:8px 14px;background:rgba(250,247,242,0.96);border:1px solid #E4DDD3;display:flex;align-items:center;gap:10px;">
+            <div class="stage-serif" style="font-size:21px;font-weight:600;line-height:1;color:#D97757;">01</div>
+            <div>
+              <div class="stage-caps" style="font-size:9px;font-weight:700;color:#191715;">MORNING SUNLIGHT</div>
+              <div class="stage-sans" style="font-size:10px;color:#5E5852;">Before checking the phone</div>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'FX-01', cat: 'fx', name: 'Dramatic B&W Desaturation Beat', codeKey: 'bw_beat', pairedSfx: 'SFX-05', isDefault: false,
+      useFor: 'Comedic tragedy or sudden disappointment beat — snaps footage to desaturated monochrome and cleanly back to color.',
+      specs: "ffmpeg: hue=s=0.06:b=-0.08:enable='between(t,s,e)'",
+      renderStage: () => `
+        <div class="stage-16x9 bg-coffee an-bw" style="display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;">
+            <div style="width:46px;height:46px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(217,119,87,0.85);color:#FAF7F2;">☕</div>
+            <div class="stage-sans" style="font-size:10px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(25,23,21,0.72);color:#FAF7F2;">Color → B&amp;W Drop → Color</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'FX-02', cat: 'fx', name: '4K Optical Talking-Head Punch-In', codeKey: 'punch', pairedSfx: null, isDefault: true,
+      useFor: 'Adding visual rhythm during longer talking-head thoughts — crisp 12–18% optical crop zoom on 4K with zero audio pop.',
+      specs: 'ffmpeg split video crop/scale · audio stream untouched continuous [0:a]',
+      renderStage: () => `
+        <div class="stage-16x9 bg-nightroom" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div class="an-punch" style="display:flex;flex-direction:column;align-items:center;">
+            <div style="width:48px;height:56px;border-radius:50%;margin-bottom:4px;background:#3a3028;border:2px solid rgba(250,247,242,0.28);"></div>
+            <div style="width:96px;height:32px;border-radius:48px 48px 0 0;background:#1d5b49;"></div>
+          </div>
+          <div style="position:absolute;bottom:10px;left:14px;right:14px;display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:6px;font-size:9px;background:rgba(25,23,21,0.78);color:#FAF7F2;">
+            <span style="color:#D97757;font-weight:700;">1.00× → 1.16×</span>
+            <span style="flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#D97757,#FAF7F2,#D97757);"></span>
+            <span>Continuous Audio</span>
+          </div>
+        </div>`
+    },
+    {
+      id: 'FX-03', cat: 'fx', name: 'Portrait-in-16:9 Ambient Frame', codeKey: 'portrait_talk / portrait_broll', pairedSfx: null, isDefault: true,
+      useFor: 'Cleanly integrating vertical 9:16 phone clips inside a 16:9 vlog without ugly black pillarbox bars.',
+      specs: 'Blurred dimmed fill (gblur=26, brightness=-0.26) + 6px #FAF7F2 cream border',
+      renderStage: () => `
+        <div class="stage-16x9 bg-monsoon" style="display:flex;align-items:center;justify-content:center;">
+          <div style="position:absolute;inset:0;backdrop-filter:blur(8px);background:rgba(0,0,0,0.35);"></div>
+          <div class="bg-rooftop" style="position:relative;z-index:2;height:86%;aspect-ratio:9/16;border-radius:3px;border:3px solid #FAF7F2;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.45);">
+            <div class="stage-caps" style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(25,23,21,0.7);color:#FAF7F2;">9:16 CLIP</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'FX-04', cat: 'fx', name: 'Soft Cross-Dissolve Transition', codeKey: 'xfade + acrossfade', pairedSfx: null, isDefault: true,
+      useFor: 'Gentle scene transitions paired with audio crossfade — always preserves full closing syllables (+0.2s tail) and 0.4s next-clip pre-roll.',
+      specs: 'ffmpeg xfade=fade:0.3s + acrossfade=d=0.3:tri (3-frame integer snapped)',
+      renderStage: () => `
+        <div class="stage-16x9 bg-nightroom">
+          <div class="bg-monsoon" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <div class="stage-serif" style="font-size:15px;color:#FAF7F2;">Scene B · Evening Ride</div>
+          </div>
+          <div class="an-xfade bg-rooftop" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <div class="stage-serif" style="font-size:15px;color:#FAF7F2;">Scene A · Morning Sun</div>
+          </div>
+          <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:5px;font-size:9px;background:rgba(25,23,21,0.78);color:#FAF7F2;white-space:nowrap;">0.3s paired video + audio dissolve</div>
+        </div>`
+    },
+    {
+      id: 'FX-05', cat: 'fx', name: 'Gradual Outro Music Fade (qsin)', codeKey: 'fade_out: 5.1s qsin', pairedSfx: 'FX-05-DEMO', isDefault: true, badgeText: "Sun's Default",
+      useFor: 'Closing out the vlog peacefully over MG-12 (fade-to-black) so the BGM tapers naturally to silence instead of ending abruptly.',
+      specs: 'ffmpeg afade=t=out:d=5.1:curve=qsin (click Replay to hear demo curve)',
+      renderStage: () => `
+        <div class="stage-16x9 bg-desk" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:rgba(250,247,242,0.75);">
+            <span class="stage-caps" style="font-weight:700;color:#D97757;">QUADRATIC-SINE FADE OUT</span>
+            <span>5.1s → -∞ dB</span>
+          </div>
+          <div style="position:relative;flex:1;margin:8px 0;">
+            <svg style="width:100%;height:100%;" viewBox="0 0 300 90" preserveAspectRatio="none">
+              <defs><linearGradient id="qsinG" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#D97757" stop-opacity="0.45"/><stop offset="100%" stop-color="#D97757" stop-opacity="0.02"/></linearGradient></defs>
+              <path d="M 0 12 C 110 12, 180 82, 300 88 L 300 90 L 0 90 Z" fill="url(#qsinG)"/>
+              <path d="M 0 12 C 110 12, 180 82, 300 88" fill="none" stroke="#D97757" stroke-width="2.5"/>
+            </svg>
+            <div class="an-qsin-cursor" style="position:absolute;top:0;bottom:0;width:2px;background:#FAF7F2;left:0%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;font-family:monospace;color:rgba(250,247,242,0.55);">
+            <span>0.0s (Full)</span><span>2.5s (-6 dB)</span><span>5.1s (Silence)</span>
+          </div>
+        </div>`
+    },
+    { id: 'SFX-01', cat: 'sfx', name: 'Wood Pop', codeKey: 'wood_pop.wav', pairedSfx: 'SFX-01', isDefault: true, useFor: 'Soft muted wooden tap when captions, numbered list rows (MG-08), checklist items (MG-07), or flag badges (MG-09) pop in.', specs: '120 ms · < 950 Hz double-LPF · mixed at -18 to -21 dB', renderStage: (id) => sfxStageHtml(id, '120 ms · < 950 Hz', 'wood_pop.wav') },
+    { id: 'SFX-02', cat: 'sfx', name: 'Felt Brush Swoosh', codeKey: 'brush.wav', pairedSfx: 'SFX-02', isDefault: true, useFor: 'Warm organic marker/felt brush swoosh for coral strikethroughs (MG-05), flying football arcs (MG-09), and lower-third slides (MG-02).', specs: '260 ms · 160–1150 Hz band-shaped warm air · never harsh', renderStage: (id) => sfxStageHtml(id, '260 ms · < 1.4 kHz', 'brush.wav') },
+    { id: 'SFX-03', cat: 'sfx', name: 'Warm Sub-Chord Swell', codeKey: 'swell.wav', pairedSfx: 'SFX-03', isDefault: true, useFor: 'Gentle breathing G-D-G air swell underneath opening title reveals (MG-01) and major act transitions.', specs: '780 ms · < 900 Hz soft harmonic pad + subtle air', renderStage: (id) => sfxStageHtml(id, '780 ms · < 900 Hz', 'swell.wav') },
+    { id: 'SFX-04', cat: 'sfx', name: 'Warm Marimba Ping', codeKey: 'ping.wav', pairedSfx: 'SFX-04', isDefault: true, useFor: 'Round, gentle marimba highlight when a checklist item gets ticked DONE (MG-07) or a key callout lands (MG-04).', specs: '280 ms · < 1.4 kHz (C5 + G4 warm overtone, zero shrillness)', renderStage: (id) => sfxStageHtml(id, '280 ms · < 1.4 kHz', 'ping.wav') },
+    { id: 'SFX-05', cat: 'sfx', name: 'Comedic Sad Minor Rhodes Chord', codeKey: 'sad_chord.wav', pairedSfx: 'SFX-05', isDefault: false, useFor: 'Funny heartbreak or cancelled-plan gag (e.g. RIP Morning Coffee) paired with MG-06 (rain) + FX-01 (B&W drop).', specs: '1.65 s · < 1.1 kHz · E4 → Eb4 → D4 → C4 pitch-droop over A-minor pad', renderStage: (id) => sfxStageHtml(id, '1.65 s · < 1.1 kHz', 'sad_chord.wav') },
+  ];
+
+  const LEARNED_RULES = [
+    { tag: 'Chapters', title: 'Always Lower-Thirds Over Live Footage (MG-02)', desc: 'Never pause on a full-screen blurred freeze-frame box for chapters. Fade smoothly into live footage (0.3s) and slide in the bottom-left dark frosted lower-third.' },
+    { tag: 'Outro', title: 'Minimal Fade-to-Black + Gradual Music Fade (MG-12 + FX-05)', desc: 'No end card or box. Pure #000000 fade with only "Thank you so much for watching." (Newsreader) and "See you in the next vlog." (DM Sans), paired with a 5.1s quadratic-sine music fade.' },
+    { tag: 'Visual Storytelling', title: 'Auto-Visualize Lists, Errands, Matches & Humor Beats', desc: 'Items bought → MG-08 Numbered List. Tasks/errands → MG-07 Animated Checkmarks. Sports/versus → MG-09 Flags + Behind-Head Motion. Funny fails → MG-06 + FX-01 + SFX-05 or MG-05 strikethrough. Quiet study B-roll → MG-10.' },
+    { tag: 'Lip-Sync & AirPods', title: 'Auto-Detect AirPods Bluetooth HFP Mono Lag (+295 ms)', desc: 'Flag 1-channel ~72 kbps iPhone clips during Step 0 ingest, verify lip-opening frames at 30fps against RMS onset, compensate in cut.py, and gate every export with verify_sync.py (≤ ±25 ms).' },
+    { tag: 'Spoken Boundaries', title: 'Never Clip Expressive End Words or Transition Starts', desc: 'Pad +0.15–0.25s after punchy closing words (like "আবার!") and keep ≥ 0.4s pre-roll before speech across section crossfades so transitions never eat a syllable.' },
+    { tag: 'Music & SFX Taste', title: 'Warm Lo-Fi/Jazz BGM & Subtle < 1.6 kHz Organic SFX', desc: 'Reuse calibrated warm BGM from bgm-library/ (Anything, Midnight Coffee, Way Home) ducked smoothly under voice, and keep every SFX round, warm, and below 1.6 kHz — never shrill.' },
+  ];
+
+  let activeTab = 'all', searchTerm = '', briefExpanded = false;
+  const picked = new Map();
+  const cardsGrid = document.getElementById('cardsGrid');
+  const learnedSection = document.getElementById('learnedSection');
+  const learnedCards = document.getElementById('learnedCards');
+  const searchInput = document.getElementById('searchInput');
+  const pickCount = document.getElementById('pickCount');
+  const pickedList = document.getElementById('pickedList');
+  const briefOutput = document.getElementById('briefOutput');
+  const briefExpandedEl = document.getElementById('briefExpanded');
+
+  function filteredItems() {
+    const q = searchTerm.trim().toLowerCase();
+    return ITEMS.filter(it => {
+      if (activeTab === 'mg' && it.cat !== 'mg') return false;
+      if (activeTab === 'fx' && it.cat !== 'fx') return false;
+      if (activeTab === 'sfx' && it.cat !== 'sfx') return false;
+      if (activeTab === 'defaults' && !it.isDefault) return false;
+      if (!q) return true;
+      return (it.id + ' ' + it.name + ' ' + it.codeKey + ' ' + it.useFor + ' ' + it.specs).toLowerCase().includes(q);
+    });
+  }
+
+  function animateWavePlay(id) {
+    const dur = playSynth(id, 0.72);
+    const canvas = document.querySelector(`canvas[data-wave="${id}"]`);
+    if (!canvas || !dur) return;
+    const t0 = performance.now();
+    function tick(now) {
+      const p = (now - t0) / (dur * 1000);
+      if (p < 1) { drawWaveform(canvas, id, p); requestAnimationFrame(tick); }
+      else { drawWaveform(canvas, id, -1); }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function replayCard(id, withSound = true) {
+    const it = ITEMS.find(x => x.id === id);
+    if (!it) return;
+    if (it.cat === 'sfx') { animateWavePlay(id); return; }
+    const wrap = document.querySelector(`[data-stage-wrap="${id}"]`);
+    if (wrap) { wrap.classList.remove('anim-play'); void wrap.offsetWidth; wrap.classList.add('anim-play'); }
+    if (withSound && autoSfxEnabled && it.pairedSfx) playSynth(it.pairedSfx, it.pairedSfx === 'FX-05-DEMO' ? 0.55 : 0.45);
+  }
+
+  function renderCards() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+    if (activeTab === 'learned') {
+      cardsGrid.classList.add('hidden'); learnedSection.classList.remove('hidden');
+      learnedCards.innerHTML = LEARNED_RULES.map((r, i) => `
+        <div class="learned-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="stage-caps" style="font-size:11px;font-weight:700;color:var(--accent);">0${i + 1} · ${r.tag}</span>
+            <span class="tag-pill" style="color:var(--ok);">Active</span>
+          </div>
+          <h3>${r.title}</h3>
+          <p>${r.desc}</p>
+        </div>`).join('');
+      return;
+    }
+    cardsGrid.classList.remove('hidden'); learnedSection.classList.add('hidden');
+    const list = filteredItems();
+    cardsGrid.innerHTML = list.map(it => {
+      const isPicked = picked.has(it.id);
+      return `
+        <article class="card ${isPicked ? 'picked' : ''}">
+          <div class="card-head">
+            <div>
+              <div class="id-row">
+                <span class="design-id id-${it.cat}">${it.id}</span>
+                ${it.badgeText ? `<span class="tag-pill star">★ ${it.badgeText}</span>` : (it.isDefault ? `<span class="tag-pill">Default</span>` : '')}
+              </div>
+              <div class="card-title">${it.name}</div>
+            </div>
+            <button data-pick="${it.id}" class="btn btn-sm ${isPicked ? 'btn-primary' : ''}">${isPicked ? '✓ Picked' : '+ Pick'}</button>
+          </div>
+          <div data-stage-wrap="${it.id}" class="anim-play">${it.renderStage(it.id)}</div>
+          <div class="card-body">
+            <p class="use-for"><strong>Best for:</strong> ${it.useFor}</p>
+            <div class="specs">${it.specs}</div>
+          </div>
+          <div class="card-foot">
+            <code class="code-key">${it.codeKey}</code>
+            <div class="foot-btns">
+              ${it.cat !== 'sfx' && it.pairedSfx ? `<button data-playsfx="${it.pairedSfx}" class="btn btn-sm" title="Play paired sound">🔊</button>` : ''}
+              <button data-replay="${it.id}" class="btn btn-sm">${it.cat === 'sfx' ? '▶ Play' : '↻ Replay'}</button>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+    list.filter(i => i.cat === 'sfx').forEach(i => drawWaveform(document.querySelector(`canvas[data-wave="${i.id}"]`), i.id, -1));
+  }
+
+  function updateBriefUI() {
+    pickCount.textContent = `${picked.size} picked`;
+    if (!picked.size) {
+      pickedList.innerHTML = `<div style="font-size:12px;color:var(--muted);">No designs picked yet. Click "+ Pick" on any card above.</div>`;
+      briefOutput.value = '';
+      return;
+    }
+    const lines = [], chips = [];
+    for (const [id, note] of picked.entries()) {
+      const it = ITEMS.find(x => x.id === id);
+      if (!it) continue;
+      lines.push(`- ${id} (${it.name})${note.trim() ? ` -> ${note.trim()}` : ''}`);
+      chips.push(`
+        <div class="picked-chip">
+          <span class="design-id id-${it.cat}">${id}</span>
+          <input data-note="${id}" type="text" value="${note.replace(/"/g, '&quot;')}" placeholder="Purpose (e.g. for things bought)" />
+          <button data-unpick="${id}" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;">✕</button>
+        </div>`);
+    }
+    pickedList.innerHTML = chips.join('');
+    briefOutput.value = `For this vlog edit, use these designs from antigravity-stylekit:\n${lines.join('\n')}`;
+  }
+
+  document.getElementById('tabBar').addEventListener('click', e => {
+    const b = e.target.closest('.tab-btn'); if (!b) return;
+    activeTab = b.dataset.tab; renderCards();
+  });
+  searchInput.addEventListener('input', e => { searchTerm = e.target.value; if (activeTab === 'learned') activeTab = 'all'; renderCards(); });
+  cardsGrid.addEventListener('click', e => {
+    const p = e.target.closest('[data-playsfx]');
+    if (p) { const sid = p.dataset.playsfx; if (sid.startsWith('SFX-')) animateWavePlay(sid); else playSynth(sid, 0.55); return; }
+    const r = e.target.closest('[data-replay]');
+    if (r) { replayCard(r.dataset.replay, true); return; }
+    const pk = e.target.closest('[data-pick]');
+    if (pk) { const id = pk.dataset.pick; if (picked.has(id)) picked.delete(id); else picked.set(id, ''); renderCards(); updateBriefUI(); }
+  });
+  pickedList.addEventListener('input', e => {
+    const inp = e.target.closest('[data-note]'); if (!inp) return;
+    picked.set(inp.dataset.note, inp.value);
+    const lines = [];
+    for (const [id, note] of picked.entries()) {
+      const it = ITEMS.find(x => x.id === id);
+      if (it) lines.push(`- ${id} (${it.name})${note.trim() ? ` -> ${note.trim()}` : ''}`);
+    }
+    briefOutput.value = `For this vlog edit, use these designs from antigravity-stylekit:\n${lines.join('\n')}`;
+  });
+  pickedList.addEventListener('click', e => {
+    const rm = e.target.closest('[data-unpick]'); if (!rm) return;
+    picked.delete(rm.dataset.unpick); renderCards(); updateBriefUI();
+  });
+  document.getElementById('btnTheme').addEventListener('click', e => {
+    const isLight = document.body.classList.toggle('light');
+    e.target.textContent = isLight ? '🌙 Dark Mode' : '☀ Light Mode';
+  });
+  document.getElementById('btnReplayAll').addEventListener('click', () => filteredItems().forEach(it => { if (it.cat !== 'sfx') replayCard(it.id, false); }));
+  document.getElementById('btnToggleMute').addEventListener('click', e => { autoSfxEnabled = !autoSfxEnabled; e.target.textContent = autoSfxEnabled ? '🔊 Auto-SFX: ON' : '🔇 Auto-SFX: OFF'; });
+  document.getElementById('btnExpandBrief').addEventListener('click', e => { briefExpanded = !briefExpanded; briefExpandedEl.classList.toggle('hidden', !briefExpanded); e.target.textContent = briefExpanded ? 'Collapse' : 'Expand'; });
+  document.getElementById('btnClearPicks').addEventListener('click', () => { picked.clear(); renderCards(); updateBriefUI(); });
+  document.getElementById('btnCopyBrief').addEventListener('click', async e => {
+    if (!picked.size) { e.target.textContent = 'Pick a card first'; setTimeout(() => { e.target.textContent = 'Copy Prompt'; }, 1400); return; }
+    if (!briefExpanded) { briefExpanded = true; briefExpandedEl.classList.remove('hidden'); document.getElementById('btnExpandBrief').textContent = 'Collapse'; }
+    try { await navigator.clipboard.writeText(briefOutput.value); e.target.textContent = '✓ Copied!'; }
+    catch { briefOutput.select(); document.execCommand('copy'); e.target.textContent = '✓ Selected!'; }
+    setTimeout(() => { e.target.textContent = 'Copy Prompt'; }, 1600);
+  });
+  window.addEventListener('resize', () => document.querySelectorAll('canvas[data-wave]').forEach(c => drawWaveform(c, c.dataset.wave, -1)));
+  renderCards(); updateBriefUI();
+})();
+</script>
+</body>
+</html>
